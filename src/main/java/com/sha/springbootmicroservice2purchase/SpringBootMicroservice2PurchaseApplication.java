@@ -21,5 +21,6 @@ public class SpringBootMicroservice2PurchaseApplication implements CommandLineRu
 		    System.out.println("========================================");
 		
 	}
+	//test
 
 }
