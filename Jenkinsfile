@@ -1,26 +1,21 @@
-
 pipeline {
     agent any
+
+    tools {
+        maven 'Maven3'
+    }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out source code'
-                checkout scm
+                echo 'Source code checked out'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building Purchase Service'
-                sh 'mvn clean package -DskipTests'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                sh 'mvn test'
+                sh 'mvn clean package'
             }
         }
 
@@ -29,17 +24,5 @@ pipeline {
                 sh 'docker build -t abinabrahammathew/purchase-service:latest .'
             }
         }
-
-        stage('Docker Push') {
-            steps {
-                echo 'Docker push will be configured with Jenkins credentials'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Kubernetes deployment will be configured'
-            }
-        }
     }
-}
+}s
